@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081b35">
+  <meta name="description" content="The official website of Samon Zemas — music, story, events and merchandise.">
+  <title>Samon Zemas — Official Website</title>
+  <style>
+    :root {
+      --night: #081b35;
+      --night-2: #102846;
+      --gold: #c9ad78;
+      --gold-light: #e0c99b;
+      --cream: #eee6d7;
+      --muted: #aeb9c8;
+      --line: rgba(201,173,120,.26);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(66,105,145,.30), transparent 43%),
+        radial-gradient(ellipse at 12% 78%, rgba(24,63,101,.38), transparent 40%),
+        radial-gradient(ellipse at 90% 10%, rgba(32,67,104,.24), transparent 34%),
+        linear-gradient(145deg, #102b4b 0%, #091d37 52%, #07172c 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.38;
+      background-image:
+        radial-gradient(1px 1px at 8% 17%, #f1dfb9 98%, transparent),
+        radial-gradient(1px 1px at 21% 68%, #d9d2c3 98%, transparent),
+        radial-gradient(1.2px 1.2px at 36% 29%, #f1dfb9 98%, transparent),
+        radial-gradient(1px 1px at 49% 11%, #d9d2c3 98%, transparent),
+        radial-gradient(1px 1px at 63% 74%, #f1dfb9 98%, transparent),
+        radial-gradient(1px 1px at 78% 23%, #d9d2c3 98%, transparent),
+        radial-gradient(1px 1px at 91% 57%, #f1dfb9 98%, transparent),
+        radial-gradient(1px 1px at 72% 91%, #d9d2c3 98%, transparent),
+        radial-gradient(1px 1px at 30% 91%, #f1dfb9 98%, transparent);
+      z-index:0;
+    }
+    .glow { position:fixed; width:34rem; height:34rem; border-radius:50%; filter:blur(90px); opacity:.15; pointer-events:none; background:#6c8eb6; left:calc(50% - 17rem); top:20%; animation:glowDrift 13s ease-in-out infinite alternate; }
+    .glow::after { content:""; position:absolute; width:22rem; height:22rem; border-radius:50%; background:#b99660; filter:blur(100px); opacity:.18; left:9rem; top:12rem; }
+    @keyframes glowDrift { from { transform:translate3d(-3%,0,0) scale(.94); } to { transform:translate3d(4%,5%,0) scale(1.08); } }
+    .horizon { position:fixed; left:-15%; right:-15%; bottom:-42vh; height:65vh; border-radius:50%; border-top:1px solid rgba(201,173,120,.13); box-shadow:0 -22px 90px rgba(56,95,133,.08); pointer-events:none; transform:rotate(-5deg); }
+    .stars { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .star { position:absolute; width:2px; height:2px; border-radius:50%; background:#e7d8b8; opacity:.42; box-shadow:0 0 7px rgba(231,216,184,.45); animation:twinkle var(--duration,4s) ease-in-out infinite alternate; animation-delay:var(--delay,0s); }
+    @keyframes twinkle { from { opacity:.12; transform:scale(.7); } to { opacity:.62; transform:scale(1.25); } }
+    .wrap { position:relative; z-index:1; width:min(1120px, calc(100% - 40px)); margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:28px 0; }
+    .wordmark { color:var(--gold-light); letter-spacing:.22em; font-size:.78rem; font-weight:650; text-transform:uppercase; }
+    .edition { color:var(--muted); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; }
+    main { min-height:calc(100vh - 100px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:35px 0 70px; transform-style:preserve-3d; }
+    .hero-mark { position:relative; }
+    .hero-mark::after { content:""; position:absolute; width:70%; height:1px; left:15%; bottom:-19px; background:linear-gradient(90deg,transparent,rgba(201,173,120,.55),transparent); }
+    .eyebrow { color:var(--gold); font-size:.72rem; letter-spacing:.34em; text-transform:uppercase; margin:0 0 18px; }
+    h1 { margin:0; font-family: Georgia, "Times New Roman", serif; font-size:clamp(3rem, 8vw, 6.8rem); font-weight:400; letter-spacing:.035em; line-height:1; color:#e2cfaa; text-shadow:0 8px 40px rgba(0,0,0,.18); }
+    .tagline { color:#c4ceda; font-family:Georgia,serif; font-style:italic; font-size:clamp(1rem,2vw,1.25rem); margin:20px 0 54px; }
+    .orbits { width:min(700px,100%); display:flex; justify-content:center; align-items:center; gap:clamp(20px,5vw,58px); perspective:1100px; transform-style:preserve-3d; padding:12px 0; }
+    .orb {
+      --delay:0ms; width:clamp(104px, 15vw, 152px); aspect-ratio:1; border-radius:50%;
+      border:1.5px solid rgba(224,201,155,.88); color:#f0dfbd; cursor:pointer; position:relative;
+      display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:5px;
+      padding:0 0 17px; overflow:hidden; isolation:isolate;
+      background:#102846;
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.24), inset 0 -22px 32px rgba(0,0,0,.4), 0 15px 36px rgba(0,0,0,.28), 0 0 22px rgba(201,173,120,.08);
+      transform-style:preserve-3d; transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, filter .45s ease;
+      will-change:transform;
+      opacity:0; animation:arrive .72s cubic-bezier(.2,.75,.25,1) forwards; animation-delay:var(--delay);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .orb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease; filter:saturate(.86) contrast(1.04); }
+    .orb::before { content:""; position:absolute; inset:5px; border-radius:50%; border:1px solid rgba(255,238,202,.28); z-index:1; pointer-events:none; }
+    .orb .orb-shine { position:absolute; inset:-30% 25% 42% -15%; border-radius:50%; background:linear-gradient(120deg,rgba(255,255,255,.24),transparent 58%); transform:rotate(-20deg); z-index:0; pointer-events:none; }
+    .orb::after { content:""; position:absolute; inset:30% 0 0; z-index:-1; background:linear-gradient(transparent,rgba(4,15,29,.88)); }
+    .orb .name { font-family:Georgia,serif; font-size:clamp(1rem,1.8vw,1.25rem); letter-spacing:.04em; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+    .orb .num { font-size:.55rem; letter-spacing:.22em; opacity:.86; text-shadow:0 1px 8px #000; }
+    .orb:nth-child(1) { --delay:80ms; transform:translate3d(-100px,-75px,-100px) rotate(-85deg); }
+    .orb:nth-child(2) { --delay:180ms; transform:translate3d(0,-120px,-130px) rotate(120deg); }
+    .orb:nth-child(3) { --delay:280ms; transform:translate3d(100px,-65px,-100px) rotate(85deg); }
+    @keyframes arrive {
+      to { opacity:1; transform:translate3d(0,0,0) rotate(0); }
+    }
+    .orb:hover, .orb:focus-visible { transform:translateY(-9px) scale(1.055) rotateY(-7deg) rotateX(3deg); box-shadow:inset 0 1px 1px rgba(255,255,255,.25), 0 30px 65px rgba(0,0,0,.42), 0 0 38px rgba(201,173,120,.22); outline:none; filter:brightness(1.08); }
+    .orb:hover img { transform:scale(1.11); filter:saturate(1.02) contrast(1.05); }
+    .orb .sub { display:none; }
+    footer { text-align:center; padding:22px 0 32px; color:#aab7c7; font-size:.7rem; letter-spacing:.08em; }
+    .socials { display:flex; justify-content:center; flex-wrap:wrap; gap:24px; margin-bottom:15px; }
+    .socials a { color:var(--gold-light); text-decoration:none; transition:opacity .2s; }
+    .socials a:hover { opacity:.65; }
+    .copyright { opacity:.62; }
+    .panel { position:fixed; inset:0; z-index:5; display:none; overflow-y:auto; background:linear-gradient(145deg,rgba(8,27,53,.97),rgba(5,17,33,.985)); backdrop-filter:blur(18px); }
+    .panel.open { display:block; animation:panelIn .48s cubic-bezier(.2,.8,.2,1); }
+    @keyframes panelIn { from { opacity:0; transform:translateY(16px) scale(1.015); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .panel-inner { width:min(920px,calc(100% - 40px)); margin:auto; padding:32px 0 70px; }
+    .panel-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:22px; }
+    .panel-title { color:var(--gold-light); font-family:Georgia,serif; font-size:clamp(2.5rem,7vw,4.8rem); font-weight:400; margin:48px 0 12px; }
+    .panel-intro { color:#c2ccd8; max-width:650px; line-height:1.8; }
+    .close { background:none; border:1px solid var(--line); border-radius:50%; color:var(--gold-light); width:42px; height:42px; font-size:1.2rem; cursor:pointer; }
+    .link-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:35px; }
+    .link-card { border:1px solid var(--line); padding:22px; border-radius:14px; color:var(--gold-light); text-decoration:none; background:rgba(255,255,255,.025); transition:background .2s,transform .2s; }
+    .link-card:hover { background:rgba(201,173,120,.08); transform:translateY(-3px); }
+    .link-card small { display:block; color:var(--muted); margin-top:8px; }
+
+    .featured-heading { margin:48px 0 18px; color:var(--gold-light); font:400 clamp(1.7rem,4vw,2.35rem) Georgia,serif; }
+    .featured-note { color:var(--muted); margin:0 0 22px; line-height:1.7; }
+    .video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 38px; }
+    .video-card { display:block; overflow:hidden; border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.035); color:var(--cream); text-decoration:none; transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease; }
+    .video-card:hover { transform:translateY(-5px); border-color:rgba(224,201,155,.62); box-shadow:0 18px 38px rgba(0,0,0,.22); }
+    .video-thumb { position:relative; aspect-ratio:16/9; overflow:hidden; background:#102846; }
+    .video-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s ease; }
+    .video-card:hover .video-thumb img { transform:scale(1.055); }
+    .play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(0deg,rgba(4,14,27,.28),rgba(4,14,27,.08)); }
+    .play span { display:grid; place-items:center; width:48px; height:48px; padding-left:3px; border:1px solid rgba(255,239,207,.82); border-radius:50%; color:#fff0cf; background:rgba(5,18,34,.62); backdrop-filter:blur(5px); font-size:1.05rem; }
+    .video-meta { padding:15px 15px 17px; }
+    .video-meta strong { display:block; color:var(--gold-light); font:400 1.12rem Georgia,serif; }
+    .video-meta small { display:block; color:var(--muted); margin-top:6px; letter-spacing:.08em; font-size:.66rem; text-transform:uppercase; }
+    .album-feature { display:grid; grid-template-columns:minmax(130px,190px) 1fr; gap:22px; align-items:center; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(120deg,rgba(201,173,120,.08),rgba(255,255,255,.02)); }
+    .album-feature img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; box-shadow:0 12px 30px rgba(0,0,0,.28); }
+    .album-feature h3 { margin:0 0 8px; color:var(--gold-light); font:400 clamp(1.45rem,3vw,2rem) Georgia,serif; }
+    .album-feature p { color:var(--muted); line-height:1.65; margin:0 0 15px; }
+    .text-link { color:var(--gold-light); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:3px; }
+    @media (max-width:700px) { .video-grid { grid-template-columns:1fr; } .video-card { display:grid; grid-template-columns:42% 1fr; align-items:center; } .video-meta { padding:12px; } .video-meta strong { font-size:1rem; } .album-feature { grid-template-columns:110px 1fr; gap:15px; padding:14px; } }
+    @media (max-width:390px) { .video-card { grid-template-columns:1fr; } .album-feature { grid-template-columns:1fr; } .album-feature img { max-width:180px; } }
+    .story-copy { max-width:720px; color:#d2d9e2; line-height:1.95; font-size:1.02rem; }
+    .placeholder { border:1px dashed rgba(201,173,120,.35); border-radius:14px; padding:28px; color:var(--muted); margin-top:26px; }
+    .coming { display:inline-block; margin-top:24px; border:1px solid var(--line); border-radius:30px; padding:10px 16px; color:var(--gold); letter-spacing:.16em; text-transform:uppercase; font-size:.68rem; }
+    @media (max-width:560px) {
+      .wrap { width:calc(100% - 28px); } header { padding:20px 0; }
+      .edition { display:none; } main { padding-top:25px; min-height:calc(100svh - 130px); }
+      .tagline { margin-bottom:40px; }
+      .orbits { gap:9px; }
+      .orb { width:27vw; min-width:88px; max-width:124px; padding-bottom:13px; }
+      .orb .name { font-size:1rem; }
+      .socials { gap:17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+      .orb { opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="horizon"></div>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="wrap">
+    <header>
+      <div class="wordmark">SAMON ZEMAS</div>
+      <div class="edition">Official artist website</div>
+    </header>
+    <main>
+      <p class="eyebrow">The sound · The story · The next chapter</p>
+      <div class="hero-mark"><h1>Samon Zemas</h1></div>
+      <p class="tagline">A symbol of a generation. Always becoming.</p>
+      <nav class="orbits" aria-label="Explore Samon Zemas">
+        <button class="orb" data-panel="music" aria-label="Open music">
+          <img src="assets/music-launch.jpg" alt="Yezemen Milket album artwork">
+          <span class="orb-shine" aria-hidden="true"></span>
+          <span class="num">01</span><span class="name">Music</span>
+        </button>
+        <button class="orb" data-panel="samon" aria-label="Open Samon's story">
+          <img src="assets/samon-launch.jpg" alt="Samon in his recording studio">
+          <span class="orb-shine" aria-hidden="true"></span>
+          <span class="num">02</span><span class="name">Samon</span>
+        </button>
+        <button class="orb" data-panel="merch" aria-label="Open merchandise">
+          <img src="assets/merch-launch.jpg" alt="Yezemen Milket hoodie design">
+          <span class="orb-shine" aria-hidden="true"></span>
+          <span class="num">03</span><span class="name">Merch</span>
+        </button>
+      </nav>
+    </main>
+    <footer>
+      <div class="socials">
+        <a href="https://www.youtube.com/@samonzemas" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+      </div>
+      <div class="copyright">© <span id="year"></span> SAMON ZEMAS. ALL RIGHTS RESERVED.</div>
+    </footer>
+  </div>
+
+  <section class="panel" id="music" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="panel-top"><div class="wordmark">SAMON ZEMAS / MUSIC</div><button class="close" aria-label="Close">×</button></div>
+      <h2 class="panel-title">The Music</h2>
+      <p class="panel-intro">Listen to the records, discover the albums, and follow the sound wherever you stream.</p>
+      <div class="link-grid">
+        <a class="link-card" href="https://open.spotify.com/intl-pt/track/0i7112if9ErcvLErvxGnRG" target="_blank" rel="noopener noreferrer">Spotify <small>Listen to Samon Zemas on Spotify</small></a>
+        <a class="link-card" href="https://www.youtube.com/@samonzemas" target="_blank" rel="noopener noreferrer">YouTube <small>Official artist channel</small></a>
+        <a class="link-card" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Music <small>Discover and stream music</small></a>
+      </div>
+
+      <h3 class="featured-heading">Official Music Videos</h3>
+      <p class="featured-note">Three stories. Three moments. Watch the official videos on YouTube.</p>
+      <div class="video-grid">
+        <a class="video-card" href="https://youtu.be/P2jNtY4Vrg4" target="_blank" rel="noopener noreferrer" aria-label="Watch Nigerwat by Samon Zemas">
+          <div class="video-thumb"><img src="https://img.youtube.com/vi/P2jNtY4Vrg4/hqdefault.jpg" alt="Nigerwat official music video thumbnail" loading="lazy"><div class="play"><span>▶</span></div></div>
+          <div class="video-meta"><strong>Nigerwat</strong><small>Official Music Video · Samon Zemas</small></div>
+        </a>
+        <a class="video-card" href="https://youtu.be/bQARUbJTaTg" target="_blank" rel="noopener noreferrer" aria-label="Watch Tizita by Samon Zemas">
+          <div class="video-thumb"><img src="https://img.youtube.com/vi/bQARUbJTaTg/hqdefault.jpg" alt="Tizita official music video thumbnail" loading="lazy"><div class="play"><span>▶</span></div></div>
+          <div class="video-meta"><strong>Tizita</strong><small>Official Music Video · Samon Zemas</small></div>
+        </a>
+        <a class="video-card" href="https://youtu.be/8jBLiqOGaBs" target="_blank" rel="noopener noreferrer" aria-label="Watch Yezemen Milleket by Samon Zemas">
+          <div class="video-thumb"><img src="https://img.youtube.com/vi/8jBLiqOGaBs/hqdefault.jpg" alt="Yezemen Milleket official music video thumbnail" loading="lazy"><div class="play"><span>▶</span></div></div>
+          <div class="video-meta"><strong>Yezemen Milleket</strong><small>Official Music Video · Samon Zemas</small></div>
+        </a>
+      </div>
+
+      <h3 class="featured-heading">Featured Album</h3>
+      <div class="album-feature">
+        <img src="assets/music-launch.jpg" alt="Yezemen Milket album artwork" loading="lazy">
+        <div><h3>Yezemen Milket</h3><p>The Symbol of a Generation — a project rooted in identity, evolution, dreams, and the sound of an era.</p><a class="text-link" href="https://www.youtube.com/@samonzemas" target="_blank" rel="noopener noreferrer">Explore on YouTube</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="samon" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="panel-top"><div class="wordmark">SAMON ZEMAS / THE STORY</div><button class="close" aria-label="Close">×</button></div>
+      <h2 class="panel-title">More Than a Name.</h2>
+      <div class="story-copy">
+        <p>Samon Zemas is an Ethiopian rapper, songwriter, and independent recording artist from Addis Ababa. His work is rooted in storytelling, personal evolution, and the sounds and spirit of Ethiopia.</p>
+        <p>From the breakthrough of “Fikir Yet Alesh?” to the world of <em>Lewt</em> and <em>Yezemen Milket — The Symbol of a Generation</em>, his journey is built on turning lived experience into music, imagery, and connection.</p>
+        <p>This is a living story: the people, the city, the dreams, the challenges, and everything still ahead.</p>
+      </div>
+      <div class="placeholder">Artist photography, selected milestones, press features, and the full personal vision will be added here.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="merch" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="panel-top"><div class="wordmark">SAMON ZEMAS / MERCH</div><button class="close" aria-label="Close">×</button></div>
+      <h2 class="panel-title">Wear the Vision.</h2>
+      <p class="panel-intro">Artist-designed pieces, limited drops, and objects connected to the music and the era.</p>
+      <div class="placeholder">Your clothing designs, T-shirts, hoodies, and product photography will appear here. We'll add sizes, pricing, and a pre-order flow when the first collection is ready.</div>
+      <span class="coming">First collection — coming soon</span>
+      <h2 class="panel-title" style="font-size:2.7rem;margin-top:65px">Live & Upcoming</h2>
+      <p class="panel-intro">Concert announcements, appearances, and ticket links will live here.</p>
+      <div class="placeholder">No events announced here yet. Upcoming dates and ticket purchasing will be connected when confirmed.</div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small, quiet stars: decorative only, kept intentionally subtle.
+    const starField = document.getElementById('stars');
+    for (let i = 0; i < 54; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = (Math.random() * 100) + '%';
+      star.style.top = (Math.random() * 100) + '%';
+      star.style.setProperty('--duration', (3 + Math.random() * 5) + 's');
+      star.style.setProperty('--delay', (-Math.random() * 7) + 's');
+      starField.appendChild(star);
+    }
+
+    // A restrained 3D response on pointer devices; touch devices keep the clean layout.
+    const orbs = [...document.querySelectorAll('.orb')];
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      orbs.forEach(orb => {
+        orb.addEventListener('pointermove', event => {
+          const rect = orb.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          orb.style.transform = `translateY(-7px) rotateX(${(-y * 10).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.045)`;
+        });
+        orb.addEventListener('pointerleave', () => { orb.style.transform = ''; });
+      });
+    }
+
+    const panels = [...document.querySelectorAll('.panel')];
+    function closePanels() {
+      panels.forEach(panel => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); });
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-panel]').forEach(button => {
+      button.addEventListener('click', () => {
+        closePanels();
+        const panel = document.getElementById(button.dataset.panel);
+        panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.querySelectorAll('.close').forEach(button => button.addEventListener('click', closePanels));
+    panels.forEach(panel => panel.addEventListener('click', event => { if (event.target === panel) closePanels(); }));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closePanels(); });
+  </script>
+</body>
+</html>
